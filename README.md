@@ -6,7 +6,7 @@
 > Chung-Ang University &nbsp;·&nbsp; ![Adobe](https://img.shields.io/badge/Adobe-Research-FF0000?logo=adobe&logoColor=white)  
 > (\*Equal contribution)
 
-> [[Paper (arXiv)]](https://arxiv.org/abs/2509.22750)
+[![arXiv](https://img.shields.io/badge/arXiv-2509.22750-b31b1b.svg)](https://arxiv.org/abs/2509.22750)
 
 > 🤝 This work is a collaboration between **Chung-Ang University** and **Adobe Research**.
 
@@ -28,7 +28,7 @@ Each example provides: ambiguity type, clarified questions per interpretation, s
 
 ## Dataset Construction Pipeline Overview
 
-![MARCH Pipeline](figures/figure_march_pipeline.png)
+![MARCH Pipeline](./figures/figure_march_pipeline.png)
 
 *Figure: Four-stage MARCH construction pipeline. (1) Multi-LLM ambiguity detection and clarifying question generation; (2) Sub-question decomposition, Wikipedia retrieval, and re-ranking; (3) Short and long answer generation; (4) Multi-LLM + human filtering to produce the final high-quality benchmark.*
 
@@ -66,6 +66,8 @@ multi_hop_ambiguity/
 │   └── MARCH.jsonl                       # MARCH benchmark dataset (2,209 examples)
 ├── download/
 │   └── download.sh                       # Download raw MuSiQue data
+├── figures/
+│   └── figure_march_pipeline.png         # Pipeline overview figure
 ├── utils/
 │   ├── config.py                         # API keys and global hyperparameters
 │   ├── prompt.py                         # All LLM prompt templates
@@ -73,10 +75,10 @@ multi_hop_ambiguity/
 ├── general_ambiguity_detection.py        # Stage 1: Constraint ambiguity detection & clarification
 ├── semantic_ambiguity_detection.py       # Stage 1: Semantic ambiguity detection & clarification
 ├── syntactic_ambiguity_detection.py      # Stage 1: Syntactic ambiguity detection & clarification
-├── dataset_generation.py                # Stages 2–3: Document retrieval + answer generation
+├── dataset_generation.py                 # Stages 2–3: Document retrieval + answer generation
 ├── clarion.py                            # CLARION: two-stage agentic ambiguity resolution + RAG
 ├── run_rag.py                            # Baseline RAG: FAISS index build & retrieval
-├── dataset_construction.sh              # End-to-end dataset construction pipeline
+├── dataset_construction.sh               # End-to-end dataset construction pipeline
 └── clarion.sh                            # Run CLARION on MARCH
 ```
 
@@ -116,8 +118,8 @@ The MARCH benchmark is already provided at `dataset/MARCH.jsonl`. Each record ha
   "models": {
     "openai/gpt-4.1":              {"is_ambiguous": "Y", "categories": [7]},
     "qwen/qwen3-235b-a22b":        {"is_ambiguous": "Y", "categories": [5, 7]},
-    "anthropic/claude-sonnet-4":   {"is_ambiguous": "Y", "categories": [7]},
-    "meta-llama/llama-4-maverick": {"is_ambiguous": "Y", "categories": [1, 7]}
+    "anthropic/claude-sonnet-4":    {"is_ambiguous": "Y", "categories": [7]},
+    "meta-llama/llama-4-maverick":  {"is_ambiguous": "Y", "categories": [1, 7]}
   },
   "categories_union": [1, 5, 7],
   "clarified_queries": ["CQ1 ...", "CQ2 ..."],
@@ -125,9 +127,9 @@ The MARCH benchmark is already provided at `dataset/MARCH.jsonl`. Each record ha
     "clarified_query_1": {
       "query": "...",
       "sub_queries": ["...", "..."],
-      "documents": {"page_id": "passage text", ...}
+      "documents": {"page_id": "passage text"}
     },
-    "clarified_query_2": { ... }
+    "clarified_query_2": { "..." : "..." }
   }
 }
 ```

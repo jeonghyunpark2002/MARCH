@@ -28,7 +28,7 @@ Each example provides: ambiguity type, clarified questions per interpretation, s
 
 ## Dataset Construction Pipeline Overview
 
-![MARCH Pipeline](figures/march.png)
+![MARCH Pipeline](figures/figure_march_pipeline.png)
 
 *Figure: Four-stage MARCH construction pipeline. (1) Multi-LLM ambiguity detection and clarifying question generation; (2) Sub-question decomposition, Wikipedia retrieval, and re-ranking; (3) Short and long answer generation; (4) Multi-LLM + human filtering to produce the final high-quality benchmark.*
 

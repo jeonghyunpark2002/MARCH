@@ -203,8 +203,9 @@ JSON:"""
                                         {"role":"user","content":pr}],
                                        temp=0.0, maxtok=64, timeout=LL_TIMEOUT,
                                        schema=JSON_SC))
-            if js["selected_index"]!=-1 and js["short_answer"].upper()!="UNKNOWN":
-                return js["selected_index"], js["short_answer"].strip()
+            index = js["selected_index"]
+            if type(index) is int and 0 <= index < len(pas) and js["short_answer"].upper()!="UNKNOWN":
+                return index, js["short_answer"].strip()
             return None
         except Exception as e:
             if t==MAX_LL_TRY: return None
@@ -246,11 +247,12 @@ JSON:"""
                                               temp=0.0, maxtok=64, timeout=LL_TIMEOUT,
                                               schema=JSON_SC))
                     
-                    if (js["selected_index"] != -1 and 
-                        js["selected_index"] < len(passages_for_selection) and
+                    index = js["selected_index"]
+                    if (type(index) is int and
+                        0 <= index < len(passages_for_selection) and
                         js["short_answer"].upper() != "UNKNOWN"):
                         
-                        selected_passage = passages_for_selection[js["selected_index"]]
+                        selected_passage = passages_for_selection[index]
                         best = {
                             "query": rec["clarified_queries"][i-1],
                             "page_id": selected_passage["page_id"],
